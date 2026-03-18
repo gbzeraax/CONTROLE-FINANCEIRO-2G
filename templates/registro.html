@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+
+    <!-- ESTILO PRINCIPAL CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- CABEÇALHO DA PAGINA DE REGISTRO -->
+    <header>
+        <h1>💰 Controle Financeiro 2G</h1>
+        <p>Crie sua conta</p>
+    </header>
+
+<!-- FORMULÁRIO DE REGISTRO -->
+
+    <section class="formulario">
+        <h3>📝 Criar Conta</h3>
+
+        <!-- MENSAGEM DE ERRO -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alerta">⚠️ {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORMULÁRIO DE REGISTRO -->
+        <form action="/registro" method="POST">
+
+        <!-- CAMPO DE USUÁRIO -->
+            <input type="text" name="usuario" placeholder="Escolha um usuário" required>
+
+        <!-- CAMPO DE SENHA -->
+            <input type="password" name="senha" placeholder="Escolha uma senha" required>
+
+            <button type="submit">Criar Conta</button>
+        </form>
+
+        <!-- LINK PARA VOLTAR AO LOGIN -->
+
+        <a href="/login" class="btn-voltar">Já tem conta? Faça login</a>
+    </section>
+
+</body>
+</html>

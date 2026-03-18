@@ -1,0 +1,467 @@
+/*
+ +----------------------------------------------------------+
+ |                                                          |
+ |    CONTROLE FINANCEIRO 2G  | PÁGINA DE ESTILOS           |
+ |    TEMA : PRETO E AZUL CIANO                             |
+ |    FONTES : RAJDHANI ( TITULOS ) + EXO 2 ( TEXTO )       |
+ |    DESENVOLVEDOR : GABRIEL RIQUEZA                       |
+ |    GITHUB : https://github.com/gbzeraax                  |
+ |                                                          |
+ +----------------------------------------------------------+
+*/
+/*
+
+    IMPORTAÇÃO DE FONTES
+     - RAJDHANI: PARA TÍTULOS E ELEMENTOS DE DESTAQUE
+     - EXO 2: PARA TEXTO CORPO E ELEMENTOS SECUNDÁRIOS
+*/
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@400;600;700&display=swap');
+
+/*  RESET DE ESTILOS GERAL */
+/* REMOVE MARGENS, PADDING E DEFINE BOX-SIZING PARA TODOS OS ELEMENTOS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/*  ESTILO GERAL DA PÁGINA, DEFINE O FUNDO ESCURO, COR TEXTO E FONTE PADRÃO*/
+
+body {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  font-family: 'Exo 2', sans-serif;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/*  CABEÇALHO */
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #00e5ff;
+}
+
+header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #00e5ff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+}
+
+header p {
+  color: #888;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/*  CARDS DE RESUMO FINANCEIRO */
+/* EXIBE GANHOS, SALDOS E GASTOS LADO A LADO */
+
+.cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+  min-width: 200px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.card span {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.card h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2rem;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.card.ganhos { border-color: #00e5ff; }
+.card.ganhos h2 { color: #00e5ff; text-shadow: 0 0 10px rgba(0,229,255,0.4); }
+
+.card.gastos { border-color: #ff4d4d; }
+.card.gastos h2 { color: #ff4d4d; text-shadow: 0 0 10px rgba(255,77,77,0.4); }
+
+.card.saldo { border-color: #00ffaa; }
+.card.saldo h2 { color: #00ffaa; text-shadow: 0 0 10px rgba(0,255,170,0.4); }
+
+/* MEIO (FORMULÁRIO + GRÁFICO) */
+.meio {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 2.5rem auto;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+/* FORMULÁRIO OCUPA 1 PARTE DO ESPAÇO */
+.meio .formulario {
+  flex: 1;
+  min-width: 280px;
+  margin: 0;
+}
+/* FORMULÁRIO OCUPA 2 PARTE DO ESPAÇO */
+.meio .grafico {
+  flex: 2;
+  min-width: 400px;
+  margin: 0;
+}
+
+/* FORMULÁRIO | NOVA TRANSAÇÃO | LOGIN | REGISTRO - USADO EM TODAS PAGINAS COM FORMULÁRIO */
+.formulario {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 10rem auto;
+}
+
+.formulario h3 {
+  font-family: 'Rajdhani', sans-serif;
+  color: #00e5ff;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formulario input,
+.formulario select {
+  flex: 1;
+  min-width: 180px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: #e0e0e0;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 8px rgba(0,229,255,0.2);
+}
+
+.formulario input::placeholder {
+  color: #555;
+}
+
+.formulario select option {
+  background: #1a1a1a;
+}
+
+.formulario button {
+  background: #00e5ff;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 2rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.formulario button:hover {
+  background: #00b8d4;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,229,255,0.3);
+}
+
+/* GRÁFICO - AREA DOS CHARTS */
+
+.grafico {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 0 auto 2.5rem auto;
+}
+
+.grafico h3 {
+  font-family: 'Rajdhani', sans-serif;
+  color: #00e5ff;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.grafico h4 {
+  font-family: 'Rajdhani', sans-serif;
+  color: #888;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.grafico-wrapper {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.grafico-container {
+  flex: 1;
+  min-width: 200px;
+  height: 280px;
+  position: relative;
+}
+
+/* TABELA DE TRANSACOES */
+.tabela {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tabela h3 {
+  font-family: 'Rajdhani', sans-serif;
+  color: #00e5ff;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #242424;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background: #2e2e2e;
+}
+
+thead th {
+  padding: 1rem;
+  text-align: left;
+  color: #00e5ff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #333;
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: #2e2e2e;
+}
+
+tbody td {
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+}
+
+tr.ganhos td:nth-child(2) {
+  color: #00e5ff;
+  font-weight: 600;
+}
+
+tr.gastos td:nth-child(2) {
+  color: #ff4d4d;
+  font-weight: 600;
+}
+
+/* BOTÕES DA TABELA - ( EDITAR E APAGAR ) */
+.btn-editar,
+.btn-deletar {
+  font-size: 0.85rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin-right: 0.4rem;
+  transition: all 0.2s;
+}
+
+/* BOTÃO EDITAR — AZUL CIANO */
+.btn-editar {
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+}
+
+.btn-editar:hover {
+  background: #00e5ff;
+  color: #1a1a1a;
+}
+
+/* BOTÃO APAGAR — VERMELHO */
+.btn-deletar {
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d;
+}
+
+.btn-deletar:hover {
+  background: #ff4d4d;
+  color: #1a1a1a;
+}
+
+/* BOTÃO VOLTAR — USADO NAS PÁGINAS SECUNDÁRIAS */
+.btn-voltar {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #00e5ff;
+  text-decoration: none;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.btn-voltar:hover {
+  color: #00b8d4;
+}
+
+/* AVISA QUANDO NÃO HA TRANSIÇÕES NO MÊS */
+.vazio {
+  text-align: center;
+  color: #555;
+  padding: 2rem;
+  background: #242424;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+}
+/*  MENSAGEM DE ALERTA - EXIBE QUANDO HÁ ERROS DE LOGIN OU REGISTROS - ( EXIBE CASO O USUÁRIO CRIE UMA CONTA EXISTENTE OU QUANDO ERRA A SENHA )*/
+.alerta {
+  background: rgba(255, 77, 77, 0.15);
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+/* BOTÃO DE LOGOUT - PARA SAIR DA CONTA */
+.btn-logout {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: #ff4d4d;
+  text-decoration: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid #ff4d4d;
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.btn-logout:hover {
+  background: #ff4d4d;
+  color: #1a1a1a;
+}
+.header-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+/*  FILTRO POR MES E ANO - ACIMA DO FORMULARIO DE GRAFICOS */
+.filtro {
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+}
+
+.filtro form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filtro select {
+  background: #242424;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  color: #e0e0e0;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.filtro select:focus {
+  border-color: #00e5ff;
+}
+
+.filtro select option {
+  background: #1a1a1a;
+}
+
+.filtro button {
+  background: #00e5ff;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.5rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filtro button:hover {
+  background: #00b8d4;
+  transform: translateY(-2px);
+}

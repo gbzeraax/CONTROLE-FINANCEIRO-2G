@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- ESTILO PRINCIPAL CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- CABEÇALHO DA PAGINA DE LOGIN -->
+    <header>
+        <h1> Controle Financeiro 2G</h1>
+        <p>Faça login para continuar</p>
+    </header>
+
+    <!-- FORMULÁRIO DE LOGIN -->
+
+    <section class="formulario">
+        <h3>🔐 Faça seu Login</h3>
+
+        <!-- MENSAGEM DE ERRO -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alerta">⚠️ {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+    <!-- FORMULÁRIO DE LOGIN E SENHA -->
+        <form action="/login" method="POST">
+
+    <!-- FORMULÁRIO DE USUÁRIO-->
+            <input type="text" name="usuario" placeholder="Usuário" required>
+
+    <!-- FORMULÁRIO DE SENHA -->
+            <input type="password" name="senha" placeholder="Senha" required>
+    
+            <button type="submit">Entrar</button>
+     </form>
+
+    <!-- LINK DA PÁGINA DE CADASTRO --> 
+
+        <a href="/registro" class="btn-voltar">Não tem conta? Cadastre-se</a>
+    </section>
+
+</body>
+</html>

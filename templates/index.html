@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+
+<!-- ESTILO PRINCIPAL CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+
+<!-- CABEÇALHO PAGINA PRINCIPAL -->
+
+    <header> 
+        <h1> Controle Financeiro 2G</h1> 
+        <p>Gerencie seus Ganhos e Gastos</p>
+        <div class="header-top"> <a href="/logout" class="btn-logout">Sair da Conta </a> </div>
+    </header>
+
+
+    <!-- CARDS DE RESUMO -->
+<!-- EXIBE O TOTAL DE GANHOS, SALDO ATUAL E TOTAL DE GASTOS ( OS VALORES VEM DE PYTHON VIA JINJA2  ) -->
+
+    <section class="cards">
+
+    <!--  CARD GANHOS  -->
+        <div class="card ganhos">
+            <span>Total Ganhos</span>
+            <h2>R$ {{ "%.2f"|format(ganhos) }}</h2>
+        </div>
+    <!--  CARD SALDO  -->
+        <div class="card saldo">
+            <span>Saldo Atual</span>
+            <h2>R$ {{ "%.2f"|format(saldo) }}</h2>
+        </div>
+    <!--  CARD GASTOS  -->
+        <div class="card gastos">
+            <span>Total Gastos</span>
+            <h2>R$ {{ "%.2f"|format(gastos) }}</h2>
+        </div>
+
+    </section>
+
+    <!-- FILTRO POR MÊS E ANO -->
+
+
+<section class="filtro">
+    <form action="/" method="GET">
+
+        <!--  SELETOR DE MÊS -->
+        <select name="mes">
+            <option value="01" {% if mes == '01' %}selected{% endif %}>Janeiro</option>
+            <option value="02" {% if mes == '02' %}selected{% endif %}>Fevereiro</option>
+            <option value="03" {% if mes == '03' %}selected{% endif %}>Março</option>
+            <option value="04" {% if mes == '04' %}selected{% endif %}>Abril</option>
+            <option value="05" {% if mes == '05' %}selected{% endif %}>Maio</option>
+            <option value="06" {% if mes == '06' %}selected{% endif %}>Junho</option>
+            <option value="07" {% if mes == '07' %}selected{% endif %}>Julho</option>
+            <option value="08" {% if mes == '08' %}selected{% endif %}>Agosto</option>
+            <option value="09" {% if mes == '09' %}selected{% endif %}>Setembro</option>
+            <option value="10" {% if mes == '10' %}selected{% endif %}>Outubro</option>
+            <option value="11" {% if mes == '11' %}selected{% endif %}>Novembro</option>
+            <option value="12" {% if mes == '12' %}selected{% endif %}>Dezembro</option>
+        </select>
+
+            <!--  SELETOR DE ANO, GERADO DINAMICAMENTE POR PYTHON MOSTRA APENAS OS ANOS QUE TEM TRANSAÇÃO NO BANCO -->
+        <select name="ano">
+    {% for a in anos_disponiveis %}
+    <option value="{{ a }}" {% if ano == a %}selected{% endif %}>{{ a }}</option>
+    {% endfor %}
+</select>
+
+            <button type="submit">🔍 Filtrar</button>
+        </form>
+    </section>
+
+
+        <!-- AREA CENTRAL | FORMULARIO + GRAFICOS LADO A LADO  -->
+<section class="meio">
+
+   <!-- FORMULARIO DE NOVAS TRANSAÇÕES -->
+        <div class="formulario">
+            <h3>➕ Nova Transação</h3>
+            <form action="/adicionar" method="POST">
+        
+      <!-- DESCRIÇÃO DA TRANSAÇÃO -->
+                <input type="text" name="descricao" placeholder="Descrição" >
+      <!-- VALOR DA TRANSAÇÃO -->
+                <input type="number" name="valor" placeholder="Valor (ex: 150.00)" step="0.01" required>
+      <!-- TIPO : GANHO OU GASTO -->
+                <select name="tipo">
+                    <option value="ganhos"> Ganhos</option>
+                    <option value="gastos"> Gastos</option>
+                </select>
+      <!-- CATEGORIA DA TRANSAÇÃO -->
+                <select name="categoria">                                         
+                    <option value="alimentacao">🍔 Alimentação</option>
+                    <option value="Carro">🚗 Carro</option>
+                    <option value="Investimentos">📈 Investimentos</option>
+                    <option value="Remedios">💊 Remédios</option>
+                    <option value="lazer">🎮 Lazer</option>
+                    <option value="salario">💼 Salário</option>
+                    <option value="agua">🚰 Água</option>
+                    <option value="luz">💡 Luz</option>
+                    <option value="outros">📦 Outros</option>
+                </select>
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
+
+        <!-- GRÁFICOS POR CATEGORIA -->
+  <!-- EXIBE DOIS GRÁFICOS, UM DE BARRAS COM GANHOS X GASTOS POR CATEGORIA E OUTRO DE PIZZA MOSTRANDO APENAS A DISTRIBUIÇÃO DOS GASTOS POR CATEGORIA -->
+
+        <div class="grafico">
+            <h3>📊 Gráficos por Categoria</h3>
+            <div class="grafico-wrapper">
+                <div class="grafico-container">
+            
+            <!-- GRÁFICO DE BARRAS -->
+                    <h4>Ganhos x Gastos</h4>
+                    <canvas id="meuGrafico"></canvas>
+                </div>
+
+            <!-- GRÁFICO DE PIZZA -->
+                <div class="grafico-container">
+                    <h4>Distribuição de Gastos</h4>
+                    <canvas id="graficoPizza"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+     <!-- TABELA DE TRANSACOES -->
+    <!-- LISTA TODAS AS TRANSACOES DO MES FILTRADO -->
+    <section class="tabela">
+        <h3>📋 Transações</h3>
+
+        {% if transacoes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Categoria</th>
+                    <th>Data</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transacoes %}
+                <tr class="{{ t['tipo'] }}">
+                    <td>{{ t['descricao'] }}</td>
+                    <td>R$ {{ "%.2f"|format(t['valor']) }}</td>
+                    <td>{{ t['tipo'] }}</td>
+                    <td>{{ t['categoria'] }}</td>
+                    <td>{{ t['data'] }}</td>
+                    <td>
+                        <!-- BOTAO EDITAR -->
+                        <a href="/editar/{{ t['id'] }}" class="btn-editar">Editar</a>
+                        <!-- BOTAO APAGAR -->
+                        <a href="/deletar/{{ t['id'] }}" class="btn-deletar">Apagar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+        <!-- MENSAGEM QUANDO NAO HA TRANSACOES NO MES -->
+        <p class="vazio">Nenhuma transação ainda. Adicione uma acima! 👆</p>
+        {% endif %}
+
+    </section>
+ 
+            <!-- JAVASCRIPT IMPORTANTE PARA OS GRAFICOS -->
+        <!-- MONTA A ESTRUTURA DOS GRÁFICOS E BUSCA OS DADOS-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+
+        // BUSCA OS DADOS DE GANHOS E GASTOS POR CATEGORIA PARA FILTRA O GRAFICO
+        const params = new URLSearchParams(window.location.search)
+
+        // BUSCAR OS DADOS DA API COM FILTRO MES E ANO
+        fetch('/api/grafico')
+            .then(res => res.json())
+            .then(dados => {
+
+                // SEPARA OS DADOS EM VETORES PARA USAR NOS GRÁFICOS
+                const categorias = dados.map(d => d.categoria)
+                const ganhos     = dados.map(d => d.ganhos)
+                const gastos     = dados.map(d => d.gastos)
+
+                //  GRÁFICO DE BARRAS | GANHOS X GASTOS POR CATEGORIA 
+
+                const ctx = document.getElementById('meuGrafico').getContext('2d')
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: categorias,
+                        datasets: [
+                            {
+                                label: ' Ganhos',
+                                data: ganhos,
+                                backgroundColor: 'rgba(0, 229, 255, 0.7)',
+                                borderColor: '#00e5ff',
+                                borderWidth: 2,
+                                borderRadius: 6,
+                            },
+                            {
+                                label: ' Gastos',
+                                data: gastos,
+                                backgroundColor: 'rgba(255, 77, 77, 0.7)',
+                                borderColor: '#ff4d4d',
+                                borderWidth: 2,
+                                borderRadius: 6,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#e0e0e0', font: { size: 12 } }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { color: '#888' }, grid: { color: '#333' } },
+                            y: { ticks: { color: '#888' }, grid: { color: '#333' } }
+                        }
+                    }
+                })
+
+                //  GRÁFICO DE PIZZA | DISTRIBUIÇÃO DE GASTOS POR CATEGORIA 
+
+
+                const ctx2 = document.getElementById('graficoPizza').getContext('2d')
+                new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: categorias,
+                        datasets: [{
+                            label: 'Gastos',
+                            data: gastos,
+                            backgroundColor: [
+                                'rgba(0, 229, 255, 0.8)',
+                                'rgba(255, 77, 77, 0.8)',
+                                'rgba(0, 255, 170, 0.8)',
+                                'rgba(255, 193, 7, 0.8)',
+                                'rgba(156, 39, 176, 0.8)',
+                                'rgba(255, 152, 0, 0.8)',
+                                'rgba(33, 150, 243, 0.8)',
+                            ],
+                            borderColor: '#242424',
+                            borderWidth: 3,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: '#e0e0e0', font: { size: 11 }, padding: 10 }
+                            }
+                        }
+                    }
+                })
+            })
+    </script>
+
+</body>
+</html>

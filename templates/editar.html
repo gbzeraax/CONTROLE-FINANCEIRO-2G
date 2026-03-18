@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Transação</title>
+
+        <!-- ESTILO PRINCIPAL CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+        <!-- CABEÇALHO DA PAGINA DE EDIÇÃO -->
+    <header>
+        <h1> Editar Transação</h1>
+        <p>Altere os dados da transação</p>
+    </header>
+
+        <!-- FORMULÁRIO DE EDITAR TRANSAÇÃO -->
+
+    <section class="formulario">
+        <h3> Editar Transação</h3>
+        <form action="/atualizar/{{ transacao['id'] }}" method="POST">
+
+            <!-- CAMPO DE DESCRIÇÃO -->
+
+            <input type="text" name="descricao" 
+                value="{{ transacao['descricao'] }}" >
+            <input type="number" name="valor"
+                value="{{ transacao['valor'] }}" step="0.01" required>
+
+            <select name="tipo">
+                <option value="ganhos" {% if transacao['tipo'] == 'ganhos' %}selected{% endif %}> Ganhos</option>
+                <option value="gastos" {% if transacao['tipo'] == 'gastos' %}selected{% endif %}> Gastos</option>
+            </select>
+
+            <!-- CAMPO DE CATEGORIA -->
+
+            <select name="categoria">
+                <option value="alimentacao" {% if transacao['categoria'] == 'alimentacao' %}selected{% endif %}>🍔 Alimentação</option>
+                <option value="Carro"       {% if transacao['categoria'] == 'Carro' %}selected{% endif %}>🚗 Carro</option>
+                <option value="Investimentos" {% if transacao['categoria'] == 'Investimentos' %}selected{% endif %}>📈 Investimentos</option>
+                <option value="Remedios"    {% if transacao['categoria'] == 'Remedios' %}selected{% endif %}>💊 Remédios</option>
+                <option value="lazer"       {% if transacao['categoria'] == 'lazer' %}selected{% endif %}>🎮 Lazer</option>
+                <option value="salario"     {% if transacao['categoria'] == 'salario' %}selected{% endif %}>💼 Salário</option>
+                <option value="agua"        {% if transacao['categoria'] == 'agua' %}selected{% endif %}>🚰 Água</option>
+                <option value="luz"         {% if transacao['categoria'] == 'luz' %}selected{% endif %}>💡 Luz</option>
+                <option value="outros"      {% if transacao['categoria'] == 'outros' %}selected{% endif %}>📦 Outros</option>
+            </select>
+            <button type="submit">💾 Salvar Alterações</button>
+        </form>
+
+        <!-- BOTÃO DE VOLTAR -->
+         
+        <a href="/" class="btn-voltar">← Voltar</a>
+    </section>
+
+</body>
+</html>
